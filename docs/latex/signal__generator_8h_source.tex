@@ -1,0 +1,74 @@
+\doxysection{signal\+\_\+generator.\+h}
+\hypertarget{signal__generator_8h_source}{}\label{signal__generator_8h_source}\doxymbox{\hyperlink{signal__generator_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#ifndef\ SIGNAL\_GENERATOR\_H}}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#define\ SIGNAL\_GENERATOR\_H}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \textcolor{comment}{/*\ ═══════════════════════════════════════════════════════════════════════════}}
+\DoxyCodeLine{00054\ \textcolor{comment}{\ *\ \ Parámetros\ de\ la\ tabla\ de\ ondas}}
+\DoxyCodeLine{00055\ \textcolor{comment}{\ *\ ══════════════════════════════════════════════════════════════════════════*/}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#define\ WAVE\_SAMPLES\ \ \ \ 256U}}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \textcolor{comment}{/*\ ═══════════════════════════════════════════════════════════════════════════}}
+\DoxyCodeLine{00061\ \textcolor{comment}{\ *\ \ DAC\ R-\/2R\ –\ 8\ bits\ en\ GPIO\ 0-\/7\ (contiguos)}}
+\DoxyCodeLine{00062\ \textcolor{comment}{\ *\ ══════════════════════════════════════════════════════════════════════════*/}}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00071\ \textcolor{preprocessor}{\#define\ DAC\_GPIO\_MASK\ \ \ 0x000000FFu}}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \textcolor{comment}{/*\ ═══════════════════════════════════════════════════════════════════════════}}
+\DoxyCodeLine{00074\ \textcolor{comment}{\ *\ \ Metrónomo\ PWM\ –\ Slice\ 4\ (GPIO\ 8-\/9,\ no\ conectados,\ temporizador\ puro)}}
+\DoxyCodeLine{00075\ \textcolor{comment}{\ *\ ══════════════════════════════════════════════════════════════════════════*/}}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#define\ DAC\_PWM\_SLICE\ \ \ 4U}}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\#define\ SYS\_CLOCK\_HZ\ \ \ \ 125000000UL}}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \textcolor{comment}{/*\ ═══════════════════════════════════════════════════════════════════════════}}
+\DoxyCodeLine{00096\ \textcolor{comment}{\ *\ \ Tipo\ de\ onda}}
+\DoxyCodeLine{00097\ \textcolor{comment}{\ *\ ══════════════════════════════════════════════════════════════════════════*/}}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00100\ \ \ \ \ \doxymbox{\hyperlink{signal__generator_8h_ace4881961545fb59dbc8d12eb40ae3dba0d23c3938311ac21484842cda2c25442}{WAVE\_SINE}}\ \ \ \ \ =\ 0,\ \ }
+\DoxyCodeLine{00101\ \ \ \ \ \doxymbox{\hyperlink{signal__generator_8h_ace4881961545fb59dbc8d12eb40ae3dba9f0673bb63db1439b7f3275074f3816e}{WAVE\_SQUARE}}\ \ \ =\ 1,\ \ }
+\DoxyCodeLine{00102\ \ \ \ \ \doxymbox{\hyperlink{signal__generator_8h_ace4881961545fb59dbc8d12eb40ae3dba6e845c90fb3b6aa7cba9f3df61d62897}{WAVE\_TRIANGLE}}\ =\ 2\ \ \ }
+\DoxyCodeLine{00103\ \}\ \doxymbox{\hyperlink{signal__generator_8h_ace4881961545fb59dbc8d12eb40ae3db}{wave\_type\_t}};}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00105\ \textcolor{comment}{/*\ ═══════════════════════════════════════════════════════════════════════════}}
+\DoxyCodeLine{00106\ \textcolor{comment}{\ *\ \ Tablas\ de\ onda\ base\ \ (rango\ ±127,\ int8\_t,\ generadas\ en\ RAM\ al\ inicio)}}
+\DoxyCodeLine{00107\ \textcolor{comment}{\ *\ ══════════════════════════════════════════════════════════════════════════*/}}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ \textcolor{keyword}{extern}\ int8\_t\ sine\_wave[\doxymbox{\hyperlink{signal__generator_8h_a4f52e2250f2312f2065d5e73b53c63be}{WAVE\_SAMPLES}}];}
+\DoxyCodeLine{00110\ \textcolor{keyword}{extern}\ int8\_t\ square\_wave[\doxymbox{\hyperlink{signal__generator_8h_a4f52e2250f2312f2065d5e73b53c63be}{WAVE\_SAMPLES}}];}
+\DoxyCodeLine{00111\ \textcolor{keyword}{extern}\ int8\_t\ triangle\_wave[\doxymbox{\hyperlink{signal__generator_8h_a4f52e2250f2312f2065d5e73b53c63be}{WAVE\_SAMPLES}}];}
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00113\ \textcolor{comment}{/*\ ═══════════════════════════════════════════════════════════════════════════}}
+\DoxyCodeLine{00114\ \textcolor{comment}{\ *\ \ Buffer\ pre-\/calculado\ y\ banderas\ de\ sincronización}}
+\DoxyCodeLine{00115\ \textcolor{comment}{\ *\ ══════════════════════════════════════════════════════════════════════════*/}}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00123\ \textcolor{keyword}{extern}\ \textcolor{keyword}{volatile}\ uint32\_t\ \doxymbox{\hyperlink{signal__generator_8c_acf8e05d3f9a5e8dd97de0cb002042c50}{onda\_lista\_para\_dac}}[\doxymbox{\hyperlink{signal__generator_8h_a4f52e2250f2312f2065d5e73b53c63be}{WAVE\_SAMPLES}}];}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00131\ \textcolor{keyword}{extern}\ \textcolor{keyword}{volatile}\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{signal__generator_8c_a07066f1b3c6d1cca2a03724ccfbe1b3a}{wave\_precalc\_done}};}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00139\ \textcolor{keyword}{extern}\ \textcolor{keyword}{volatile}\ uint32\_t\ \doxymbox{\hyperlink{signal__generator_8c_ab09bb99fdadc65c31260793bb772404a}{dac\_sample\_idx}};}
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00141\ \textcolor{comment}{/*\ ═══════════════════════════════════════════════════════════════════════════}}
+\DoxyCodeLine{00142\ \textcolor{comment}{\ *\ \ API\ pública}}
+\DoxyCodeLine{00143\ \textcolor{comment}{\ *\ ══════════════════════════════════════════════════════════════════════════*/}}
+\DoxyCodeLine{00144\ }
+\DoxyCodeLine{00149\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{signal__generator_8h_a3c79235cf9b7022da6fa0175c0f7128d}{signal\_generator\_int}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00164\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{signal__generator_8h_a88e57267582fba5b453f3c0a549e13b6}{signal\_precalculate}}(\doxymbox{\hyperlink{signal__generator_8h_ace4881961545fb59dbc8d12eb40ae3db}{wave\_type\_t}}\ wave,\ uint8\_t\ amplitude,\ uint8\_t\ dc\_level);}
+\DoxyCodeLine{00165\ }
+\DoxyCodeLine{00188\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{signal__generator_8h_a7e2689b7bf4c68226065852f7dd4c89d}{dac\_set\_frequency}}(uint32\_t\ freq\_hz);}
+\DoxyCodeLine{00189\ }
+\DoxyCodeLine{00206\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{signal__generator_8h_a121310fb17e070a2781a12caf02c81f6}{dac\_pwm\_irq\_handler}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00207\ }
+\DoxyCodeLine{00208\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ SIGNAL\_GENERATOR\_H\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

@@ -1,0 +1,140 @@
+\doxysection{main\+\_\+multicore.\+c File Reference}
+\hypertarget{main__multicore_8c}{}\label{main__multicore_8c}\index{main\_multicore.c@{main\_multicore.c}}
+
+
+LAB\+\_\+\+HYBRID – Generador de Señales:\+ Arquitectura Híbrida ISR + Polling.  
+
+
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdio.\+h$>$}\newline
+{\ttfamily \+\#include "{}pico/\+stdlib.\+h"{}}\newline
+{\ttfamily \+\#include "{}pico/\+multicore.\+h"{}}\newline
+{\ttfamily \+\#include "{}hardware/\+gpio.\+h"{}}\newline
+{\ttfamily \+\#include "{}hardware/\+pwm.\+h"{}}\newline
+{\ttfamily \+\#include "{}hardware/\+irq.\+h"{}}\newline
+{\ttfamily \+\#include "{}hardware/\+timer.\+h"{}}\newline
+{\ttfamily \+\#include "{}pico/\+time.\+h"{}}\newline
+{\ttfamily \+\#include "{}signal\+\_\+generator.\+h"{}}\newline
+{\ttfamily \+\#include "{}LCD\+\_\+16x2\+\_\+\+H.\+h"{}}\newline
+{\ttfamily \+\#include "{}keypad.\+h"{}}\newline
+{\ttfamily \+\#include "{}menu.\+h"{}}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+union \doxymbox{\hyperlink{unionmy_flags__t}{my\+Flags\+\_\+t}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main__multicore_8c_ae5c0a0a5750f3aaea06083e3a4a31f5d}\label{main__multicore_8c_ae5c0a0a5750f3aaea06083e3a4a31f5d} 
+\+\#define {\bfseries LCD\+\_\+\+RS\+\_\+\+PIN}~10U
+\item 
+\Hypertarget{main__multicore_8c_ae644d776392a8d47899d9910c2b8feb6}\label{main__multicore_8c_ae644d776392a8d47899d9910c2b8feb6} 
+\+\#define {\bfseries LCD\+\_\+\+E\+\_\+\+PIN}~11U
+\item 
+\Hypertarget{main__multicore_8c_a6cb81de4b2c0140bc2cdf11e5599e175}\label{main__multicore_8c_a6cb81de4b2c0140bc2cdf11e5599e175} 
+\+\#define {\bfseries LCD\+\_\+\+D4\+\_\+\+PIN}~12U
+\item 
+\Hypertarget{main__multicore_8c_aed52f789b27bc2fa3997f83897f146c6}\label{main__multicore_8c_aed52f789b27bc2fa3997f83897f146c6} 
+\+\#define {\bfseries LCD\+\_\+\+D5\+\_\+\+PIN}~13U
+\item 
+\Hypertarget{main__multicore_8c_a013e54ca2c87e9e1d7fee0356a9358ba}\label{main__multicore_8c_a013e54ca2c87e9e1d7fee0356a9358ba} 
+\+\#define {\bfseries LCD\+\_\+\+D6\+\_\+\+PIN}~14U
+\item 
+\Hypertarget{main__multicore_8c_a4411df2e2d1ef347ec436033765ced07}\label{main__multicore_8c_a4411df2e2d1ef347ec436033765ced07} 
+\+\#define {\bfseries LCD\+\_\+\+D7\+\_\+\+PIN}~15U
+\item 
+\+\#define \doxymbox{\hyperlink{main__multicore_8c_adb5d104fd3cf02ba2b02082ed1c0ff43}{KP\+\_\+\+ALARM\+\_\+\+NUM}}~0U
+\item 
+\+\#define \doxymbox{\hyperlink{main__multicore_8c_a1e17e4c06f198a6714e9005ee93689ee}{KP\+\_\+\+SCAN\+\_\+\+PERIOD\+\_\+\+US}}~500U
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{main__multicore_8c_a840291bc02cba5474a4cb46a9b9566fe}\label{main__multicore_8c_a840291bc02cba5474a4cb46a9b9566fe} 
+int {\bfseries main} (void)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+volatile \doxymbox{\hyperlink{unionmy_flags__t}{my\+Flags\+\_\+t}} \doxymbox{\hyperlink{main__multicore_8c_a4e7773c5f6f02a8b3355af6b6b22a401}{g\+Flags}}
+\begin{DoxyCompactList}\small\item\em Instancia global de las banderas de eventos. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+LAB\+\_\+\+HYBRID – Generador de Señales:\+ Arquitectura Híbrida ISR + Polling. 
+
+Arquitectura híbrida de Core 0 (ISR liviana + Polling) y Core 1 (Full-\/\+IRQ):\+ ┌──────────────────────────────────────────────────────────────────────────┐ │ CORE 0 – Interfaz de Usuario (Híbrido ISR liviana + Polling) │ │ │ │ kp\+\_\+alarm\+\_\+isr() ← Hardware Alarm 0 cada 500 µs │ │ \doxylink{keypad_8c_af67496ec5e33b0dc604e592b57fb7637}{kp\+\_\+scan()} → FSM del teclado (\texorpdfstring{$<$}{<} 500 ns) │ │ \doxylink{keypad_8c_a1d07a7ad76d399cf2b8dc05fdb5be124}{kp\+\_\+has\+\_\+key()} /\+ get\+\_\+key() → capturar tecla si está lista │ │ g\+Flags.\+B.\+key\+Flag = true → SOLO levantar bandera y salir │ │ │ │ while (true) \{ ← bucle principal Core 0 │ │ while (g\+Flags.\+W) \{ ← acceso con IRQs deshabilitadas │ │ if (key\+Flag) \{ \doxylink{menu_8c_a2f26c768de3368b0b64f446e10195d8e}{menu\+\_\+process\+\_\+key()}; ... \} │ │ if (params\+Chgd)\{ \doxylink{signal__generator_8c_a88e57267582fba5b453f3c0a549e13b6}{signal\+\_\+precalculate()}; \doxylink{signal__generator_8c_a7e2689b7bf4c68226065852f7dd4c89d}{dac\+\_\+set\+\_\+frequency()}; \} │ │ if (lcd\+Update) \{ \doxylink{menu_8c_a1eaddec48a63c9dca6ac8529c6b0bd5a}{menu\+\_\+update\+\_\+display()}; \} │ │ \} │ │ \+\_\+\+\_\+wfi(); ← Core 0 duerme hasta la próxima alarm │ │ \} │ └──────────────────────────────┬───────────────────────────────────────────┘ │ wave\+\_\+precalc\+\_\+done (volatile bool) │ onda\+\_\+lista\+\_\+para\+\_\+dac\+[]\+ (volatile u32\+[256]\+) │ PWM wrap event (hardware tick) ▼ ┌──────────────────────────────────────────────────────────────────────────┐ │ CORE 1 – DAC Tiempo-\/\+Real (Full-\/\+IRQ determinístico, SRAM) │ │ │ │ irq\+\_\+set\+\_\+exclusive\+\_\+handler(\+PWM\+\_\+\+IRQ\+\_\+\+WRAP, dac\+\_\+pwm\+\_\+irq\+\_\+handler) │ │ irq\+\_\+set\+\_\+priority(\+PWM\+\_\+\+IRQ\+\_\+\+WRAP, 0x\+C0) │ │ irq\+\_\+set\+\_\+enabled(\+PWM\+\_\+\+IRQ\+\_\+\+WRAP, true) │ │ pwm\+\_\+set\+\_\+irq\+\_\+enabled(\+DAC\+\_\+\+PWM\+\_\+\+SLICE, true) │ │ │ │ \doxylink{signal__generator_8c_a2d35282091a37d96b895e766e5f40bd2}{dac\+\_\+pwm\+\_\+irq\+\_\+handler()} \+[\+\_\+\+\_\+not\+\_\+in\+\_\+flash\+\_\+func – en SRAM]\+:\+ │ │ pwm\+\_\+hw-\/\texorpdfstring{$>$}{>}intr = BIT; ← limpiar flag │ │ if (!wave\+\_\+precalc\+\_\+done) return; ← buffer no válido:\+ skip + idx=0 │ │ gpio\+\_\+put\+\_\+masked(\+MASK, buf\+[idx]\+); ← escritura SIO, 1 ciclo │ │ idx = (idx + 1) \& 0x\+FF; ← avance cíclico sin división │ │ │ │ while (true) \{ \+\_\+\+\_\+wfi(); \} ← Core 1 duerme; NVIC lo despierta │ └──────────────────────────────────────────────────────────────────────────┘
+
+\begin{DoxyParagraph}{Ventaja clave de la arquitectura híbrida vs Full-\/\+IRQ puro (LAB5)}
+
+\end{DoxyParagraph}
+En LAB5, la kp\+\_\+alarm\+\_\+callback() ejecutaba \doxylink{menu_8c_a2f26c768de3368b0b64f446e10195d8e}{menu\+\_\+process\+\_\+key()} y potencialmente \doxylink{signal__generator_8c_a88e57267582fba5b453f3c0a549e13b6}{signal\+\_\+precalculate()} (\texorpdfstring{$\sim$}{\string~}40-\/50 µs) directamente dentro de la ISR. Esto:\+ a) Bloqueaba la alarma durante \texorpdfstring{$\sim$}{\string~}50 µs en cada cambio de parámetro. b) Impedía la reentrada de otras IRQs de menor prioridad. c) A frecuencias altas (\texorpdfstring{$>$}{>} 40 k\+Hz) el período de muestreo era comparable al tiempo de ejecución de la ISR, causando saturación del NVIC.
+
+En el HÍ\+BRIDO, la ISR es ultracorta (\texorpdfstring{$<$}{<} 3 µs):\+ \doxylink{keypad_8c_af67496ec5e33b0dc604e592b57fb7637}{kp\+\_\+scan()} + \doxylink{keypad_8c_a1d07a7ad76d399cf2b8dc05fdb5be124}{kp\+\_\+has\+\_\+key()} + levantar bandera = \texorpdfstring{$<$}{<} 500 ns + \texorpdfstring{$<$}{<} 500 ns = \texorpdfstring{$<$}{<} 1 µs. La lógica pesada (signal\+\_\+precalculate, dac\+\_\+set\+\_\+frequency, lcd\+\_\+update) se ejecuta en el main loop de Core 0, donde puede tomar el tiempo que necesite sin afectar ni a la alarma del teclado ni a la IRQ del DAC en Core 1.
+
+\begin{DoxyParagraph}{Asignación de pines}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{DAC\ R-\/2R\ 8\ bits\ \ \ \ \ \ \ \ \ \ :\ GPIO\ \ 0-\/7}
+\DoxyCodeLine{LCD\ 16×2\ (modo\ 4\ bits)\ \ \ :\ RS=GPIO10,\ E=GPIO11,\ D4=GPIO12..D7=GPIO15}
+\DoxyCodeLine{Keypad\ 4×4\ –\ Filas\ (out)\ :\ GPIO\ 16,\ 17,\ 18,\ 19}
+\DoxyCodeLine{Keypad\ 4×4\ –\ Cols\ \ (in)\ \ :\ GPIO\ 20,\ 21,\ 22,\ 26}
+\DoxyCodeLine{PWM\ metrónomo\ DAC\ \ \ \ \ \ \ \ :\ Slice\ 4\ (GPIO\ 8-\/9\ no\ conectados)}
+\DoxyCodeLine{Hardware\ Alarm\ \ \ \ \ \ \ \ \ \ \ :\ Alarm\ 0\ –\ escaneo\ del\ teclado\ (500\ µs)}
+
+\end{DoxyCode}
+
+\end{DoxyParagraph}
+\begin{DoxyParagraph}{CMake\+Lists.txt}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{target\_link\_libraries(signal\_hybrid}
+\DoxyCodeLine{\ \ \ \ pico\_stdlib\ pico\_multicore\ hardware\_pwm\ hardware\_irq\ m)}
+
+\end{DoxyCode}
+
+\end{DoxyParagraph}
+\begin{DoxyAuthor}{Author}
+Firmware Engineering Lab 
+\end{DoxyAuthor}
+\begin{DoxyVersion}{Version}
+5.\+0.\+0 – LAB\+\_\+\+HYBRID 
+\end{DoxyVersion}
+\begin{DoxyDate}{Date}
+2025 
+\end{DoxyDate}
+
+
+\label{doc-define-members}
+\Hypertarget{main__multicore_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{main__multicore_8c_adb5d104fd3cf02ba2b02082ed1c0ff43}\index{main\_multicore.c@{main\_multicore.c}!KP\_ALARM\_NUM@{KP\_ALARM\_NUM}}
+\index{KP\_ALARM\_NUM@{KP\_ALARM\_NUM}!main\_multicore.c@{main\_multicore.c}}
+\doxysubsubsection{\texorpdfstring{KP\_ALARM\_NUM}{KP\_ALARM\_NUM}}
+{\footnotesize\ttfamily \label{main__multicore_8c_adb5d104fd3cf02ba2b02082ed1c0ff43} 
+\+\#define KP\+\_\+\+ALARM\+\_\+\+NUM~0U}
+
+Alarma hardware 0 – solo usada aquí. \Hypertarget{main__multicore_8c_a1e17e4c06f198a6714e9005ee93689ee}\index{main\_multicore.c@{main\_multicore.c}!KP\_SCAN\_PERIOD\_US@{KP\_SCAN\_PERIOD\_US}}
+\index{KP\_SCAN\_PERIOD\_US@{KP\_SCAN\_PERIOD\_US}!main\_multicore.c@{main\_multicore.c}}
+\doxysubsubsection{\texorpdfstring{KP\_SCAN\_PERIOD\_US}{KP\_SCAN\_PERIOD\_US}}
+{\footnotesize\ttfamily \label{main__multicore_8c_a1e17e4c06f198a6714e9005ee93689ee} 
+\+\#define KP\+\_\+\+SCAN\+\_\+\+PERIOD\+\_\+\+US~500U}
+
+Período de llamada a \doxylink{keypad_8c_af67496ec5e33b0dc604e592b57fb7637}{kp\+\_\+scan()} \+[µs]\+. 
+
+\label{doc-var-members}
+\Hypertarget{main__multicore_8c_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{main__multicore_8c_a4e7773c5f6f02a8b3355af6b6b22a401}\index{main\_multicore.c@{main\_multicore.c}!gFlags@{gFlags}}
+\index{gFlags@{gFlags}!main\_multicore.c@{main\_multicore.c}}
+\doxysubsubsection{\texorpdfstring{gFlags}{gFlags}}
+{\footnotesize\ttfamily \label{main__multicore_8c_a4e7773c5f6f02a8b3355af6b6b22a401} 
+volatile \doxymbox{\hyperlink{unionmy_flags__t}{my\+Flags\+\_\+t}} g\+Flags}
+
+
+
+Instancia global de las banderas de eventos. 
+
+volatile:\+ el compilador no debe cachear su valor en registro entre la escritura en la ISR y la lectura en el main loop. 

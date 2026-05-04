@@ -1,0 +1,140 @@
+\doxysection{keypad.\+h File Reference}
+\hypertarget{keypad_8h}{}\label{keypad_8h}\index{keypad.h@{keypad.h}}
+
+
+Driver de teclado matricial 4×4 con FSM asíncrona (sin sleep\+\_\+us).  
+
+
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \+\#include "{}hardware/\+gpio.\+h"{}}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{structkeypad__t}{keypad\+\_\+t}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{keypad_8h_ae7fbf0151dd0e00b94bbce2e2fc54b94}{KP\+\_\+\+ROWS}}~4U
+\item 
+\+\#define \doxymbox{\hyperlink{keypad_8h_a7823d5d202419c987584f2e8f43c7d12}{KP\+\_\+\+COLS}}~4U
+\item 
+\+\#define \doxymbox{\hyperlink{keypad_8h_af3a28b180a1f0aee8ca3e32b1b6d6007}{KP\+\_\+\+NO\+\_\+\+KEY}}~\textquotesingle{}\textbackslash{}0\textquotesingle{}
+\item 
+\+\#define \doxymbox{\hyperlink{keypad_8h_a53ecd114924b32be0a05b3eb9bb16111}{KP\+\_\+\+DEBOUNCE\+\_\+\+US}}~50000\+ULL
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \doxymbox{\hyperlink{keypad_8h_ac83e65df2e9d6c8ee80254d91e86868b}{kp\+\_\+scan\+\_\+phase\+\_\+t}} \{ \doxymbox{\hyperlink{keypad_8h_ac83e65df2e9d6c8ee80254d91e86868ba834c6faceccd53b0b072b475031b1ef2}{KP\+\_\+\+PHASE\+\_\+\+ACTIVATE}} = 0
+, \doxymbox{\hyperlink{keypad_8h_ac83e65df2e9d6c8ee80254d91e86868ba46c84ca6ffc47770eb8e389e399bc255}{KP\+\_\+\+PHASE\+\_\+\+WAIT}}
+, \doxymbox{\hyperlink{keypad_8h_ac83e65df2e9d6c8ee80254d91e86868baf52d79ab2d284e617f4c106b339494cb}{KP\+\_\+\+PHASE\+\_\+\+READ}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{keypad_8h_afa716f3838e0daea27ef53b7a6d5c1c9}\label{keypad_8h_afa716f3838e0daea27ef53b7a6d5c1c9} 
+void {\bfseries kp\+\_\+init} (\doxymbox{\hyperlink{structkeypad__t}{keypad\+\_\+t}} \texorpdfstring{$\ast$}{*}kpad, const uint8\+\_\+t row\+\_\+pins\+[\doxymbox{\hyperlink{keypad_8h_ae7fbf0151dd0e00b94bbce2e2fc54b94}{KP\+\_\+\+ROWS}}]\+, const uint8\+\_\+t col\+\_\+pins\+[\doxymbox{\hyperlink{keypad_8h_a7823d5d202419c987584f2e8f43c7d12}{KP\+\_\+\+COLS}}]\+, uint64\+\_\+t debounce\+\_\+us)
+\begin{DoxyCompactList}\small\item\em Inicializa el hardware del teclado y el estado de la FSM. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{keypad_8h_af67496ec5e33b0dc604e592b57fb7637}{kp\+\_\+scan}} (\doxymbox{\hyperlink{structkeypad__t}{keypad\+\_\+t}} \texorpdfstring{$\ast$}{*}kpad)
+\begin{DoxyCompactList}\small\item\em Ejecuta UNA transición de la FSM de escaneo (no bloqueante). \end{DoxyCompactList}\item 
+\Hypertarget{keypad_8h_a1d07a7ad76d399cf2b8dc05fdb5be124}\label{keypad_8h_a1d07a7ad76d399cf2b8dc05fdb5be124} 
+bool {\bfseries kp\+\_\+has\+\_\+key} (const \doxymbox{\hyperlink{structkeypad__t}{keypad\+\_\+t}} \texorpdfstring{$\ast$}{*}kpad)
+\begin{DoxyCompactList}\small\item\em Retorna TRUE si hay una tecla lista para ser leída. \end{DoxyCompactList}\item 
+\Hypertarget{keypad_8h_abb5cb991aee85528aec5a5f941a6ca6e}\label{keypad_8h_abb5cb991aee85528aec5a5f941a6ca6e} 
+char {\bfseries kp\+\_\+get\+\_\+key} (\doxymbox{\hyperlink{structkeypad__t}{keypad\+\_\+t}} \texorpdfstring{$\ast$}{*}kpad)
+\begin{DoxyCompactList}\small\item\em Retorna y consume la tecla disponible. Retorna KP\+\_\+\+NO\+\_\+\+KEY si no hay ninguna. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Driver de teclado matricial 4×4 con FSM asíncrona (sin sleep\+\_\+us). 
+
+LAB3:\+ Se reemplaza el escaneo bloqueante (sleep\+\_\+us + loop completo) por una Máquina de Estados basada en tiempo. Cada llamada a \doxylink{keypad_8h_af67496ec5e33b0dc604e592b57fb7637}{kp\+\_\+scan()} realiza UNA SOLA transición de estado, sin detener jamás el Core 0.
+
+\begin{DoxyAuthor}{Author}
+Firmware Engineering Lab 
+\end{DoxyAuthor}
+\begin{DoxyVersion}{Version}
+2.\+0.\+0 -\/ LAB3 Multicore 
+\end{DoxyVersion}
+\begin{DoxyDate}{Date}
+2025 
+\end{DoxyDate}
+
+
+\label{doc-define-members}
+\Hypertarget{keypad_8h_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{keypad_8h_a7823d5d202419c987584f2e8f43c7d12}\index{keypad.h@{keypad.h}!KP\_COLS@{KP\_COLS}}
+\index{KP\_COLS@{KP\_COLS}!keypad.h@{keypad.h}}
+\doxysubsubsection{\texorpdfstring{KP\_COLS}{KP\_COLS}}
+{\footnotesize\ttfamily \label{keypad_8h_a7823d5d202419c987584f2e8f43c7d12} 
+\+\#define KP\+\_\+\+COLS~4U}
+
+Número de columnas del teclado 4×4. \Hypertarget{keypad_8h_a53ecd114924b32be0a05b3eb9bb16111}\index{keypad.h@{keypad.h}!KP\_DEBOUNCE\_US@{KP\_DEBOUNCE\_US}}
+\index{KP\_DEBOUNCE\_US@{KP\_DEBOUNCE\_US}!keypad.h@{keypad.h}}
+\doxysubsubsection{\texorpdfstring{KP\_DEBOUNCE\_US}{KP\_DEBOUNCE\_US}}
+{\footnotesize\ttfamily \label{keypad_8h_a53ecd114924b32be0a05b3eb9bb16111} 
+\+\#define KP\+\_\+\+DEBOUNCE\+\_\+\+US~50000\+ULL}
+
+Ventana de anti-\/rebote:\+ 50 ms. \Hypertarget{keypad_8h_af3a28b180a1f0aee8ca3e32b1b6d6007}\index{keypad.h@{keypad.h}!KP\_NO\_KEY@{KP\_NO\_KEY}}
+\index{KP\_NO\_KEY@{KP\_NO\_KEY}!keypad.h@{keypad.h}}
+\doxysubsubsection{\texorpdfstring{KP\_NO\_KEY}{KP\_NO\_KEY}}
+{\footnotesize\ttfamily \label{keypad_8h_af3a28b180a1f0aee8ca3e32b1b6d6007} 
+\+\#define KP\+\_\+\+NO\+\_\+\+KEY~\textquotesingle{}\textbackslash{}0\textquotesingle{}}
+
+Valor centinela:\+ ninguna tecla activa. \Hypertarget{keypad_8h_ae7fbf0151dd0e00b94bbce2e2fc54b94}\index{keypad.h@{keypad.h}!KP\_ROWS@{KP\_ROWS}}
+\index{KP\_ROWS@{KP\_ROWS}!keypad.h@{keypad.h}}
+\doxysubsubsection{\texorpdfstring{KP\_ROWS}{KP\_ROWS}}
+{\footnotesize\ttfamily \label{keypad_8h_ae7fbf0151dd0e00b94bbce2e2fc54b94} 
+\+\#define KP\+\_\+\+ROWS~4U}
+
+Número de filas del teclado 4×4. 
+
+\label{doc-enum-members}
+\Hypertarget{keypad_8h_doc-enum-members}
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{keypad_8h_ac83e65df2e9d6c8ee80254d91e86868b}\index{keypad.h@{keypad.h}!kp\_scan\_phase\_t@{kp\_scan\_phase\_t}}
+\index{kp\_scan\_phase\_t@{kp\_scan\_phase\_t}!keypad.h@{keypad.h}}
+\doxysubsubsection{\texorpdfstring{kp\_scan\_phase\_t}{kp\_scan\_phase\_t}}
+{\footnotesize\ttfamily \label{keypad_8h_ac83e65df2e9d6c8ee80254d91e86868b} 
+enum \doxymbox{\hyperlink{keypad_8h_ac83e65df2e9d6c8ee80254d91e86868b}{kp\+\_\+scan\+\_\+phase\+\_\+t}}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{KP\_PHASE\_ACTIVATE@{KP\_PHASE\_ACTIVATE}!keypad.h@{keypad.h}}
+\index{keypad.h@{keypad.h}!KP\_PHASE\_ACTIVATE@{KP\_PHASE\_ACTIVATE}}
+}\Hypertarget{keypad_8h_ac83e65df2e9d6c8ee80254d91e86868ba834c6faceccd53b0b072b475031b1ef2}\label{keypad_8h_ac83e65df2e9d6c8ee80254d91e86868ba834c6faceccd53b0b072b475031b1ef2} 
+KP\+\_\+\+PHASE\+\_\+\+ACTIVATE&Activar fila actual (pull LOW) y registrar timestamp. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{KP\_PHASE\_WAIT@{KP\_PHASE\_WAIT}!keypad.h@{keypad.h}}
+\index{keypad.h@{keypad.h}!KP\_PHASE\_WAIT@{KP\_PHASE\_WAIT}}
+}\Hypertarget{keypad_8h_ac83e65df2e9d6c8ee80254d91e86868ba46c84ca6ffc47770eb8e389e399bc255}\label{keypad_8h_ac83e65df2e9d6c8ee80254d91e86868ba46c84ca6ffc47770eb8e389e399bc255} 
+KP\+\_\+\+PHASE\+\_\+\+WAIT&Esperar estabilización ≥ 2 µs sin bloquear ejecución. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{KP\_PHASE\_READ@{KP\_PHASE\_READ}!keypad.h@{keypad.h}}
+\index{keypad.h@{keypad.h}!KP\_PHASE\_READ@{KP\_PHASE\_READ}}
+}\Hypertarget{keypad_8h_ac83e65df2e9d6c8ee80254d91e86868baf52d79ab2d284e617f4c106b339494cb}\label{keypad_8h_ac83e65df2e9d6c8ee80254d91e86868baf52d79ab2d284e617f4c106b339494cb} 
+KP\+\_\+\+PHASE\+\_\+\+READ&Leer columnas, desactivar fila y avanzar al siguiente. \\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\label{doc-func-members}
+\Hypertarget{keypad_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{keypad_8h_af67496ec5e33b0dc604e592b57fb7637}\index{keypad.h@{keypad.h}!kp\_scan@{kp\_scan}}
+\index{kp\_scan@{kp\_scan}!keypad.h@{keypad.h}}
+\doxysubsubsection{\texorpdfstring{kp\_scan()}{kp\_scan()}}
+{\footnotesize\ttfamily \label{keypad_8h_af67496ec5e33b0dc604e592b57fb7637} 
+void kp\+\_\+scan (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structkeypad__t}{keypad\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{kpad}{}\end{DoxyParamCaption})}
+
+
+
+Ejecuta UNA transición de la FSM de escaneo (no bloqueante). 
+
+Debe invocarse repetidamente desde el super-\/loop del Core 0. Un ciclo completo (4 filas × 3 fases) requiere múltiples llamadas; la duración de cada llamada es de nanosegundos a pocos microsegundos. No contiene ningún sleep\+\_\+us() ni busy-\/wait. 

@@ -1,0 +1,47 @@
+\doxysection{LCD\+\_\+16x2\+\_\+\+H.\+h}
+\hypertarget{_l_c_d__16x2___h_8h_source}{}\label{_l_c_d__16x2___h_8h_source}\doxymbox{\hyperlink{_l_c_d__16x2___h_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#ifndef\ LCD\_16X2\_H\_H}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#define\ LCD\_16X2\_H\_H}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ "{}hardware/gpio.h"{}}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ "{}pico/time.h"{}}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{comment}{/*\ ═══════════════════════════════════════════════════════════════════════════}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ \ Estructura\ de\ control\ del\ LCD}}
+\DoxyCodeLine{00025\ \textcolor{comment}{\ *\ ══════════════════════════════════════════════════════════════════════════*/}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00030\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00031\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structlcd__t_aa8e8ed75f9619184cc152f7c8c515657}{rs\_pin}};\ \ \ \ \ }
+\DoxyCodeLine{00032\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structlcd__t_a0486e2ccdd07fb703a5b24ccd2ff863d}{e\_pin}};\ \ \ \ \ \ }
+\DoxyCodeLine{00033\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structlcd__t_a3407c9c361ca173146bdc2a1cb6d2a54}{d4\_pin}};\ \ \ \ \ }
+\DoxyCodeLine{00034\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structlcd__t_a7467dafb3a8d6e48fc4dd04b6f12c4ce}{d5\_pin}};\ \ \ \ \ }
+\DoxyCodeLine{00035\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structlcd__t_a3e8663900ae19b05f19c71f572c1fc2f}{d6\_pin}};\ \ \ \ \ }
+\DoxyCodeLine{00036\ \ \ \ \ uint8\_t\ \doxymbox{\hyperlink{structlcd__t_a25aec916de672e88fc745fba87f3d7ab}{d7\_pin}};\ \ \ \ \ }
+\DoxyCodeLine{00037\ \}\ \doxymbox{\hyperlink{structlcd__t}{lcd\_t}};}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \textcolor{comment}{/*\ ═══════════════════════════════════════════════════════════════════════════}}
+\DoxyCodeLine{00040\ \textcolor{comment}{\ *\ \ API\ pública}}
+\DoxyCodeLine{00041\ \textcolor{comment}{\ *\ ══════════════════════════════════════════════════════════════════════════*/}}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00050\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{_l_c_d__16x2___h_8h_ac75fd825142474990581c92bf9089d52}{lcd\_init}}(\doxymbox{\hyperlink{structlcd__t}{lcd\_t}}\ *lcd,}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ rs,\ uint8\_t\ e,}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ d4,\ uint8\_t\ d5,\ uint8\_t\ d6,\ uint8\_t\ d7);}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00057\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{_l_c_d__16x2___h_8h_a9b04b4f93861a9037ef29df45d10ced2}{lcd\_command}}(\doxymbox{\hyperlink{structlcd__t}{lcd\_t}}\ *lcd,\ uint8\_t\ cmd);}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00062\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{_l_c_d__16x2___h_8h_a302764f1f2713e7d27f20d63a36382fd}{lcd\_char}}(\doxymbox{\hyperlink{structlcd__t}{lcd\_t}}\ *lcd,\ \textcolor{keywordtype}{char}\ c);}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00067\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{_l_c_d__16x2___h_8h_a07596903ee7f52fe5eb35abe3c29a69e}{lcd\_print}}(\doxymbox{\hyperlink{structlcd__t}{lcd\_t}}\ *lcd,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *str);}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00074\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{_l_c_d__16x2___h_8h_a33da09cbd9419662f971e8962a8599b9}{lcd\_set\_cursor}}(\doxymbox{\hyperlink{structlcd__t}{lcd\_t}}\ *lcd,\ uint8\_t\ row,\ uint8\_t\ col);}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00079\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{_l_c_d__16x2___h_8h_a676b39df17ffb3db0648376d84395149}{lcd\_clear}}(\doxymbox{\hyperlink{structlcd__t}{lcd\_t}}\ *lcd);}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ LCD\_16X2\_H\_H\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

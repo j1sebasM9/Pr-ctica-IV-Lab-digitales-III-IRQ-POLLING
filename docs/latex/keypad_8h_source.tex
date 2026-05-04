@@ -1,0 +1,78 @@
+\doxysection{keypad.\+h}
+\hypertarget{keypad_8h_source}{}\label{keypad_8h_source}\doxymbox{\hyperlink{keypad_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#ifndef\ KEYPAD\_H}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ KEYPAD\_H}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ "{}hardware/gpio.h"{}}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{comment}{/*\ ═══════════════════════════════════════════════════════════════════════════}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ *\ \ Constantes\ del\ teclado}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ ══════════════════════════════════════════════════════════════════════════*/}}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#define\ KP\_ROWS\ \ \ \ \ \ \ \ \ 4U\ \ \ \ \ \ \ \ \ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#define\ KP\_COLS\ \ \ \ \ \ \ \ \ 4U\ \ \ \ \ \ \ \ \ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#define\ KP\_NO\_KEY\ \ \ \ \ \ \ '\(\backslash\)0'\ \ \ \ \ \ \ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#define\ KP\_DEBOUNCE\_US\ \ 50000ULL\ \ \ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{comment}{/*\ ═══════════════════════════════════════════════════════════════════════════}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ *\ \ FSM\ asíncrona\ de\ escaneo\ por\ fila}}
+\DoxyCodeLine{00032\ \textcolor{comment}{\ *\ ══════════════════════════════════════════════════════════════════════════*/}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{comment}{//\ [MEJORA\_LAB3]:\ Máquina\ de\ estados\ de\ 3\ fases\ para\ el\ escaneo\ no-\/bloqueante.}}
+\DoxyCodeLine{00035\ \textcolor{comment}{//\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Reemplaza\ el\ sleep\_us(2)\ que\ bloqueaba\ el\ Core\ 0\ en\ cada\ fila.}}
+\DoxyCodeLine{00036\ \textcolor{comment}{//}}
+\DoxyCodeLine{00037\ \textcolor{comment}{//\ \ \ KP\_PHASE\_ACTIVATE\ ──►\ KP\_PHASE\_WAIT\ ──►\ KP\_PHASE\_READ\ ──►\ KP\_PHASE\_ACTIVATE}}
+\DoxyCodeLine{00038\ \textcolor{comment}{//\ \ \ \ \ \ \ \ (pull\ LOW\ \ \ \ \ \ \ \ \ \ \ \ \ (≥\ 2\ µs\ \ \ \ \ \ \ \ \ \ (leer\ cols,\ \ \ \ \ \ \ \ (siguiente\ fila}}
+\DoxyCodeLine{00039\ \textcolor{comment}{//\ \ \ \ \ \ \ +\ timestamp)\ \ \ \ \ \ \ \ \ no-\/bloqueante)\ \ \ \ pull\ HIGH,\ avanzar)\ \ \ o\ nuevo\ ciclo)}}
+\DoxyCodeLine{00040\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00041\ \ \ \ \ \doxymbox{\hyperlink{keypad_8h_ac83e65df2e9d6c8ee80254d91e86868ba834c6faceccd53b0b072b475031b1ef2}{KP\_PHASE\_ACTIVATE}}\ =\ 0,\ \ }
+\DoxyCodeLine{00042\ \ \ \ \ \doxymbox{\hyperlink{keypad_8h_ac83e65df2e9d6c8ee80254d91e86868ba46c84ca6ffc47770eb8e389e399bc255}{KP\_PHASE\_WAIT}},\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00043\ \ \ \ \ \doxymbox{\hyperlink{keypad_8h_ac83e65df2e9d6c8ee80254d91e86868baf52d79ab2d284e617f4c106b339494cb}{KP\_PHASE\_READ}}\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00044\ \}\ \doxymbox{\hyperlink{keypad_8h_ac83e65df2e9d6c8ee80254d91e86868b}{kp\_scan\_phase\_t}};}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \textcolor{comment}{/*\ ═══════════════════════════════════════════════════════════════════════════}}
+\DoxyCodeLine{00047\ \textcolor{comment}{\ *\ \ Estructura\ del\ driver\ de\ teclado}}
+\DoxyCodeLine{00048\ \textcolor{comment}{\ *\ ══════════════════════════════════════════════════════════════════════════*/}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{comment}{/*\ ──\ Hardware\ ────────────────────────────────────────────────────────\ */}}
+\DoxyCodeLine{00052\ \ \ \ \ uint8\_t\ \ \doxymbox{\hyperlink{structkeypad__t_ad69cc1d2049b21fbb692f8ddacc68a9c}{row\_pins}}[\doxymbox{\hyperlink{keypad_8h_ae7fbf0151dd0e00b94bbce2e2fc54b94}{KP\_ROWS}}];\ \ \ \ \ }
+\DoxyCodeLine{00053\ \ \ \ \ uint8\_t\ \ \doxymbox{\hyperlink{structkeypad__t_a9f6c3edbc2951e1dc186d2472d2ab512}{col\_pins}}[\doxymbox{\hyperlink{keypad_8h_a7823d5d202419c987584f2e8f43c7d12}{KP\_COLS}}];\ \ \ \ \ }
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{comment}{/*\ ──\ Anti-\/rebote\ ─────────────────────────────────────────────────────\ */}}
+\DoxyCodeLine{00056\ \ \ \ \ uint64\_t\ \doxymbox{\hyperlink{structkeypad__t_a7bb19ebae049a34e20cc97be7ab07865}{debounce\_us}};\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00057\ \ \ \ \ uint64\_t\ \doxymbox{\hyperlink{structkeypad__t_a6b9fd55d2303e0c161b1e7be874ed1b4}{last\_event\_us}};\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{char}\ \ \ \ \ \doxymbox{\hyperlink{structkeypad__t_a5b827799311e8e521f93475bd68726d3}{last\_key}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \doxymbox{\hyperlink{structkeypad__t_a6dc6c7b2acb10e09681eb45366e2aef5}{key\_ready}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{comment}{/*\ ──\ Estado\ de\ la\ FSM\ asíncrona\ ──────────────────────────────────────\ */}}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{comment}{//\ [MEJORA\_LAB3]:\ Campos\ nuevos\ para\ la\ FSM\ de\ escaneo\ no-\/bloqueante.}}
+\DoxyCodeLine{00063\ \ \ \ \ \doxymbox{\hyperlink{keypad_8h_ac83e65df2e9d6c8ee80254d91e86868b}{kp\_scan\_phase\_t}}\ \doxymbox{\hyperlink{structkeypad__t_a6a971809d86c6bad37e124a18349d4bc}{scan\_phase}};\ \ \ \ \ }
+\DoxyCodeLine{00064\ \ \ \ \ uint8\_t\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structkeypad__t_a8cafc908d0bd0a84dfe5c5515f2fe1aa}{current\_row}};\ \ \ \ }
+\DoxyCodeLine{00065\ \ \ \ \ uint64\_t\ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structkeypad__t_aa6ead169f98a9b4ae99e4b43143b367e}{row\_active\_ts}};\ \ }
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{char}\ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structkeypad__t_a2a8aeb4a2defa7316efd142df51bbada}{scan\_detected}};\ \ }
+\DoxyCodeLine{00067\ \}\ \doxymbox{\hyperlink{structkeypad__t}{keypad\_t}};}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \textcolor{comment}{/*\ ═══════════════════════════════════════════════════════════════════════════}}
+\DoxyCodeLine{00070\ \textcolor{comment}{\ *\ \ API\ pública}}
+\DoxyCodeLine{00071\ \textcolor{comment}{\ *\ ══════════════════════════════════════════════════════════════════════════*/}}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00076\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{keypad_8h_afa716f3838e0daea27ef53b7a6d5c1c9}{kp\_init}}(\doxymbox{\hyperlink{structkeypad__t}{keypad\_t}}\ \ \ \ \ \ \ \ *kpad,}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ \ \ \ row\_pins[\doxymbox{\hyperlink{keypad_8h_ae7fbf0151dd0e00b94bbce2e2fc54b94}{KP\_ROWS}}],}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ \ \ \ col\_pins[\doxymbox{\hyperlink{keypad_8h_a7823d5d202419c987584f2e8f43c7d12}{KP\_COLS}}],}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \ \ \ \ \ uint64\_t\ \ \ \ \ \ \ \ \ debounce\_us);}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00089\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{keypad_8h_af67496ec5e33b0dc604e592b57fb7637}{kp\_scan}}(\doxymbox{\hyperlink{structkeypad__t}{keypad\_t}}\ *kpad);}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00094\ \textcolor{keywordtype}{bool}\ \doxymbox{\hyperlink{keypad_8h_a1d07a7ad76d399cf2b8dc05fdb5be124}{kp\_has\_key}}(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{structkeypad__t}{keypad\_t}}\ *kpad);}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00099\ \textcolor{keywordtype}{char}\ \doxymbox{\hyperlink{keypad_8h_abb5cb991aee85528aec5a5f941a6ca6e}{kp\_get\_key}}(\doxymbox{\hyperlink{structkeypad__t}{keypad\_t}}\ *kpad);}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ KEYPAD\_H\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

@@ -1,0 +1,89 @@
+\doxysection{LCD\+\_\+16x2\+\_\+\+H.\+c File Reference}
+\hypertarget{_l_c_d__16x2___h_8c}{}\label{_l_c_d__16x2___h_8c}\index{LCD\_16x2\_H.c@{LCD\_16x2\_H.c}}
+
+
+Implementación del driver LCD 16×2 HD44780 en modo 4 bits.  
+
+
+{\ttfamily \+\#include "{}LCD\+\_\+16x2\+\_\+\+H.\+h"{}}\newline
+{\ttfamily \+\#include "{}hardware/\+timer.\+h"{}}\newline
+{\ttfamily \+\#include "{}pico/\+time.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{_l_c_d__16x2___h_8c_ac75fd825142474990581c92bf9089d52}{lcd\+\_\+init}} (\doxymbox{\hyperlink{structlcd__t}{lcd\+\_\+t}} \texorpdfstring{$\ast$}{*}lcd, uint8\+\_\+t rs, uint8\+\_\+t e, uint8\+\_\+t d4, uint8\+\_\+t d5, uint8\+\_\+t d6, uint8\+\_\+t d7)
+\begin{DoxyCompactList}\small\item\em Inicializa el LCD siguiendo la secuencia de arranque del datasheet HD44780. \end{DoxyCompactList}\item 
+\Hypertarget{_l_c_d__16x2___h_8c_a9b04b4f93861a9037ef29df45d10ced2}\label{_l_c_d__16x2___h_8c_a9b04b4f93861a9037ef29df45d10ced2} 
+void {\bfseries lcd\+\_\+command} (\doxymbox{\hyperlink{structlcd__t}{lcd\+\_\+t}} \texorpdfstring{$\ast$}{*}lcd, uint8\+\_\+t cmd)
+\begin{DoxyCompactList}\small\item\em Envía un byte de comando al LCD (RS = 0). \end{DoxyCompactList}\item 
+\Hypertarget{_l_c_d__16x2___h_8c_a302764f1f2713e7d27f20d63a36382fd}\label{_l_c_d__16x2___h_8c_a302764f1f2713e7d27f20d63a36382fd} 
+void {\bfseries lcd\+\_\+char} (\doxymbox{\hyperlink{structlcd__t}{lcd\+\_\+t}} \texorpdfstring{$\ast$}{*}lcd, char c)
+\begin{DoxyCompactList}\small\item\em Envía un carácter visible al LCD (RS = 1). \end{DoxyCompactList}\item 
+\Hypertarget{_l_c_d__16x2___h_8c_a07596903ee7f52fe5eb35abe3c29a69e}\label{_l_c_d__16x2___h_8c_a07596903ee7f52fe5eb35abe3c29a69e} 
+void {\bfseries lcd\+\_\+print} (\doxymbox{\hyperlink{structlcd__t}{lcd\+\_\+t}} \texorpdfstring{$\ast$}{*}lcd, const char \texorpdfstring{$\ast$}{*}str)
+\begin{DoxyCompactList}\small\item\em Imprime una cadena de caracteres a partir de la posición actual del cursor. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{_l_c_d__16x2___h_8c_a33da09cbd9419662f971e8962a8599b9}{lcd\+\_\+set\+\_\+cursor}} (\doxymbox{\hyperlink{structlcd__t}{lcd\+\_\+t}} \texorpdfstring{$\ast$}{*}lcd, uint8\+\_\+t row, uint8\+\_\+t col)
+\begin{DoxyCompactList}\small\item\em Posiciona el cursor en la fila y columna especificadas. \end{DoxyCompactList}\item 
+\Hypertarget{_l_c_d__16x2___h_8c_a676b39df17ffb3db0648376d84395149}\label{_l_c_d__16x2___h_8c_a676b39df17ffb3db0648376d84395149} 
+void {\bfseries lcd\+\_\+clear} (\doxymbox{\hyperlink{structlcd__t}{lcd\+\_\+t}} \texorpdfstring{$\ast$}{*}lcd)
+\begin{DoxyCompactList}\small\item\em Borra la pantalla y retorna el cursor al origen. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementación del driver LCD 16×2 HD44780 en modo 4 bits. 
+
+\begin{DoxyNote}{Note}
+LAB3:\+ Este archivo NO requiere modificaciones. El driver es bloqueante por naturaleza del protocolo HD44780, pero en la arquitectura multicore esas demoras solo afectan al Core 0 (UI), mientras Core 1 (DAC) es completamente independiente. El jitter en la señal queda eliminado.
+\end{DoxyNote}
+\begin{DoxyAuthor}{Author}
+Firmware Engineering Lab 
+\end{DoxyAuthor}
+\begin{DoxyVersion}{Version}
+1.\+0.\+0 
+\end{DoxyVersion}
+\begin{DoxyDate}{Date}
+2025 
+\end{DoxyDate}
+
+
+\label{doc-func-members}
+\Hypertarget{_l_c_d__16x2___h_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{_l_c_d__16x2___h_8c_ac75fd825142474990581c92bf9089d52}\index{LCD\_16x2\_H.c@{LCD\_16x2\_H.c}!lcd\_init@{lcd\_init}}
+\index{lcd\_init@{lcd\_init}!LCD\_16x2\_H.c@{LCD\_16x2\_H.c}}
+\doxysubsubsection{\texorpdfstring{lcd\_init()}{lcd\_init()}}
+{\footnotesize\ttfamily \label{_l_c_d__16x2___h_8c_ac75fd825142474990581c92bf9089d52} 
+void lcd\+\_\+init (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structlcd__t}{lcd\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{lcd}{, }\item[{uint8\+\_\+t}]{rs}{, }\item[{uint8\+\_\+t}]{e}{, }\item[{uint8\+\_\+t}]{d4}{, }\item[{uint8\+\_\+t}]{d5}{, }\item[{uint8\+\_\+t}]{d6}{, }\item[{uint8\+\_\+t}]{d7}{}\end{DoxyParamCaption})}
+
+
+
+Inicializa el LCD siguiendo la secuencia de arranque del datasheet HD44780. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{out}}  & {\em lcd} & Puntero a la estructura de instancia a inicializar. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em rs} & GPIO para Register Select. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em e} & GPIO para Enable. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em d4-\/d7} & GPIOs para los 4 bits de dato. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{_l_c_d__16x2___h_8c_a33da09cbd9419662f971e8962a8599b9}\index{LCD\_16x2\_H.c@{LCD\_16x2\_H.c}!lcd\_set\_cursor@{lcd\_set\_cursor}}
+\index{lcd\_set\_cursor@{lcd\_set\_cursor}!LCD\_16x2\_H.c@{LCD\_16x2\_H.c}}
+\doxysubsubsection{\texorpdfstring{lcd\_set\_cursor()}{lcd\_set\_cursor()}}
+{\footnotesize\ttfamily \label{_l_c_d__16x2___h_8c_a33da09cbd9419662f971e8962a8599b9} 
+void lcd\+\_\+set\+\_\+cursor (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structlcd__t}{lcd\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{lcd}{, }\item[{uint8\+\_\+t}]{row}{, }\item[{uint8\+\_\+t}]{col}{}\end{DoxyParamCaption})}
+
+
+
+Posiciona el cursor en la fila y columna especificadas. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in}}  & {\em row} & Fila:\+ 0 = primera línea, 1 = segunda línea. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em col} & Columna:\+ 0..15. \\
+\hline
+\end{DoxyParams}

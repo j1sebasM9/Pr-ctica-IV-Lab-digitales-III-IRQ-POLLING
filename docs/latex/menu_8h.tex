@@ -1,0 +1,183 @@
+\doxysection{menu.\+h File Reference}
+\hypertarget{menu_8h}{}\label{menu_8h}\index{menu.h@{menu.h}}
+
+
+Máquina de estados de la interfaz de usuario del Generador de Señales.  
+
+
+{\ttfamily \+\#include $<$stdint.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \+\#include "{}signal\+\_\+generator.\+h"{}}\newline
+{\ttfamily \+\#include "{}LCD\+\_\+16x2\+\_\+\+H.\+h"{}}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \doxymbox{\hyperlink{structsignal__params__t}{signal\+\_\+params\+\_\+t}}
+\item 
+struct \doxymbox{\hyperlink{structmenu__t}{menu\+\_\+t}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\+\#define \doxymbox{\hyperlink{menu_8h_a8d46f5976d2e944372aaa17160e7b097}{MENU\+\_\+\+FREQ\+\_\+\+MIN}}~1U
+\item 
+\+\#define \doxymbox{\hyperlink{menu_8h_a76ddf8d0d26849001398c7cab3312503}{MENU\+\_\+\+FREQ\+\_\+\+MAX}}~100000U
+\item 
+\+\#define \doxymbox{\hyperlink{menu_8h_a160d60a2493d5a4a30d760a2de288341}{MENU\+\_\+\+AMP\+\_\+\+MAX}}~100U
+\item 
+\+\#define \doxymbox{\hyperlink{menu_8h_ab4c6d02c5408978134b5265d9abeefd4}{MENU\+\_\+\+DC\+\_\+\+MAX}}~255U
+\item 
+\+\#define \doxymbox{\hyperlink{menu_8h_a52247b3b74ed6a31b967733df4b3e841}{MENU\+\_\+\+INPUT\+\_\+\+BUF\+\_\+\+LEN}}~8U
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \doxymbox{\hyperlink{menu_8h_a1e5014072075d7928c22d69da04f6b8b}{menu\+\_\+state\+\_\+t}} \{ \newline
+\doxymbox{\hyperlink{menu_8h_a1e5014072075d7928c22d69da04f6b8ba1ffe14584858fba0fb59c4098ed9d30e}{MENU\+\_\+\+MAIN}} = 0
+, \doxymbox{\hyperlink{menu_8h_a1e5014072075d7928c22d69da04f6b8bab6e37c06d7f2d232b15d37524a9382d2}{MENU\+\_\+\+SEL\+\_\+\+WAVE}}
+, \doxymbox{\hyperlink{menu_8h_a1e5014072075d7928c22d69da04f6b8ba5e7f8045e6c855eb22519a5c5dd91a61}{MENU\+\_\+\+ENTER\+\_\+\+FREQ}}
+, \doxymbox{\hyperlink{menu_8h_a1e5014072075d7928c22d69da04f6b8ba365c105d6277daec56817fde72d52fa5}{MENU\+\_\+\+ENTER\+\_\+\+AMP}}
+, \newline
+\doxymbox{\hyperlink{menu_8h_a1e5014072075d7928c22d69da04f6b8ba9d6b566f7e365b72c615922242c01d34}{MENU\+\_\+\+ENTER\+\_\+\+DC}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{menu_8h_ae7ae561d726905ed942c892782c8aa77}\label{menu_8h_ae7ae561d726905ed942c892782c8aa77} 
+void {\bfseries menu\+\_\+init} (\doxymbox{\hyperlink{structmenu__t}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}menu)
+\begin{DoxyCompactList}\small\item\em Inicializa la FSM del menú con los parámetros por defecto. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{menu_8h_a2f26c768de3368b0b64f446e10195d8e}{menu\+\_\+process\+\_\+key}} (\doxymbox{\hyperlink{structmenu__t}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}menu, char key)
+\begin{DoxyCompactList}\small\item\em Procesa una pulsación de tecla y actualiza el estado de la FSM. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{menu_8h_a1eaddec48a63c9dca6ac8529c6b0bd5a}{menu\+\_\+update\+\_\+display}} (\doxymbox{\hyperlink{structmenu__t}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}menu, \doxymbox{\hyperlink{structlcd__t}{lcd\+\_\+t}} \texorpdfstring{$\ast$}{*}lcd)
+\begin{DoxyCompactList}\small\item\em Escribe el contenido del estado actual en el LCD 16×2. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Máquina de estados de la interfaz de usuario del Generador de Señales. 
+
+\begin{DoxyNote}{Note}
+LAB3:\+ Este módulo opera exclusivamente en Core 0. La bandera params\+\_\+changed dispara el pre-\/cálculo (\doxylink{signal__generator_8c_a88e57267582fba5b453f3c0a549e13b6}{signal\+\_\+precalculate()}) que produce el nuevo buffer para el Core 1.
+\end{DoxyNote}
+\begin{DoxyAuthor}{Author}
+Firmware Engineering Lab 
+\end{DoxyAuthor}
+\begin{DoxyVersion}{Version}
+1.\+0.\+0 
+\end{DoxyVersion}
+\begin{DoxyDate}{Date}
+2025 
+\end{DoxyDate}
+
+
+\label{doc-define-members}
+\Hypertarget{menu_8h_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{menu_8h_a160d60a2493d5a4a30d760a2de288341}\index{menu.h@{menu.h}!MENU\_AMP\_MAX@{MENU\_AMP\_MAX}}
+\index{MENU\_AMP\_MAX@{MENU\_AMP\_MAX}!menu.h@{menu.h}}
+\doxysubsubsection{\texorpdfstring{MENU\_AMP\_MAX}{MENU\_AMP\_MAX}}
+{\footnotesize\ttfamily \label{menu_8h_a160d60a2493d5a4a30d760a2de288341} 
+\+\#define MENU\+\_\+\+AMP\+\_\+\+MAX~100U}
+
+Amplitud máxima \+[\%]\+. \Hypertarget{menu_8h_ab4c6d02c5408978134b5265d9abeefd4}\index{menu.h@{menu.h}!MENU\_DC\_MAX@{MENU\_DC\_MAX}}
+\index{MENU\_DC\_MAX@{MENU\_DC\_MAX}!menu.h@{menu.h}}
+\doxysubsubsection{\texorpdfstring{MENU\_DC\_MAX}{MENU\_DC\_MAX}}
+{\footnotesize\ttfamily \label{menu_8h_ab4c6d02c5408978134b5265d9abeefd4} 
+\+\#define MENU\+\_\+\+DC\+\_\+\+MAX~255U}
+
+Nivel DC máximo (8 bits). \Hypertarget{menu_8h_a76ddf8d0d26849001398c7cab3312503}\index{menu.h@{menu.h}!MENU\_FREQ\_MAX@{MENU\_FREQ\_MAX}}
+\index{MENU\_FREQ\_MAX@{MENU\_FREQ\_MAX}!menu.h@{menu.h}}
+\doxysubsubsection{\texorpdfstring{MENU\_FREQ\_MAX}{MENU\_FREQ\_MAX}}
+{\footnotesize\ttfamily \label{menu_8h_a76ddf8d0d26849001398c7cab3312503} 
+\+\#define MENU\+\_\+\+FREQ\+\_\+\+MAX~100000U}
+
+Frecuencia máxima \+[Hz]\+. \Hypertarget{menu_8h_a8d46f5976d2e944372aaa17160e7b097}\index{menu.h@{menu.h}!MENU\_FREQ\_MIN@{MENU\_FREQ\_MIN}}
+\index{MENU\_FREQ\_MIN@{MENU\_FREQ\_MIN}!menu.h@{menu.h}}
+\doxysubsubsection{\texorpdfstring{MENU\_FREQ\_MIN}{MENU\_FREQ\_MIN}}
+{\footnotesize\ttfamily \label{menu_8h_a8d46f5976d2e944372aaa17160e7b097} 
+\+\#define MENU\+\_\+\+FREQ\+\_\+\+MIN~1U}
+
+Frecuencia mínima \+[Hz]\+. \Hypertarget{menu_8h_a52247b3b74ed6a31b967733df4b3e841}\index{menu.h@{menu.h}!MENU\_INPUT\_BUF\_LEN@{MENU\_INPUT\_BUF\_LEN}}
+\index{MENU\_INPUT\_BUF\_LEN@{MENU\_INPUT\_BUF\_LEN}!menu.h@{menu.h}}
+\doxysubsubsection{\texorpdfstring{MENU\_INPUT\_BUF\_LEN}{MENU\_INPUT\_BUF\_LEN}}
+{\footnotesize\ttfamily \label{menu_8h_a52247b3b74ed6a31b967733df4b3e841} 
+\+\#define MENU\+\_\+\+INPUT\+\_\+\+BUF\+\_\+\+LEN~8U}
+
+4 dígitos + \textquotesingle{}\textbackslash{}0\textquotesingle{} + margen. 
+
+\label{doc-enum-members}
+\Hypertarget{menu_8h_doc-enum-members}
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{menu_8h_a1e5014072075d7928c22d69da04f6b8b}\index{menu.h@{menu.h}!menu\_state\_t@{menu\_state\_t}}
+\index{menu\_state\_t@{menu\_state\_t}!menu.h@{menu.h}}
+\doxysubsubsection{\texorpdfstring{menu\_state\_t}{menu\_state\_t}}
+{\footnotesize\ttfamily \label{menu_8h_a1e5014072075d7928c22d69da04f6b8b} 
+enum \doxymbox{\hyperlink{menu_8h_a1e5014072075d7928c22d69da04f6b8b}{menu\+\_\+state\+\_\+t}}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MENU\_MAIN@{MENU\_MAIN}!menu.h@{menu.h}}
+\index{menu.h@{menu.h}!MENU\_MAIN@{MENU\_MAIN}}
+}\Hypertarget{menu_8h_a1e5014072075d7928c22d69da04f6b8ba1ffe14584858fba0fb59c4098ed9d30e}\label{menu_8h_a1e5014072075d7928c22d69da04f6b8ba1ffe14584858fba0fb59c4098ed9d30e} 
+MENU\+\_\+\+MAIN&Pantalla principal:\+ estado actual del generador. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MENU\_SEL\_WAVE@{MENU\_SEL\_WAVE}!menu.h@{menu.h}}
+\index{menu.h@{menu.h}!MENU\_SEL\_WAVE@{MENU\_SEL\_WAVE}}
+}\Hypertarget{menu_8h_a1e5014072075d7928c22d69da04f6b8bab6e37c06d7f2d232b15d37524a9382d2}\label{menu_8h_a1e5014072075d7928c22d69da04f6b8bab6e37c06d7f2d232b15d37524a9382d2} 
+MENU\+\_\+\+SEL\+\_\+\+WAVE&Submenú:\+ selección de tipo de onda. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MENU\_ENTER\_FREQ@{MENU\_ENTER\_FREQ}!menu.h@{menu.h}}
+\index{menu.h@{menu.h}!MENU\_ENTER\_FREQ@{MENU\_ENTER\_FREQ}}
+}\Hypertarget{menu_8h_a1e5014072075d7928c22d69da04f6b8ba5e7f8045e6c855eb22519a5c5dd91a61}\label{menu_8h_a1e5014072075d7928c22d69da04f6b8ba5e7f8045e6c855eb22519a5c5dd91a61} 
+MENU\+\_\+\+ENTER\+\_\+\+FREQ&Submenú:\+ ingreso numérico de frecuencia. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MENU\_ENTER\_AMP@{MENU\_ENTER\_AMP}!menu.h@{menu.h}}
+\index{menu.h@{menu.h}!MENU\_ENTER\_AMP@{MENU\_ENTER\_AMP}}
+}\Hypertarget{menu_8h_a1e5014072075d7928c22d69da04f6b8ba365c105d6277daec56817fde72d52fa5}\label{menu_8h_a1e5014072075d7928c22d69da04f6b8ba365c105d6277daec56817fde72d52fa5} 
+MENU\+\_\+\+ENTER\+\_\+\+AMP&Submenú:\+ ingreso numérico de amplitud. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MENU\_ENTER\_DC@{MENU\_ENTER\_DC}!menu.h@{menu.h}}
+\index{menu.h@{menu.h}!MENU\_ENTER\_DC@{MENU\_ENTER\_DC}}
+}\Hypertarget{menu_8h_a1e5014072075d7928c22d69da04f6b8ba9d6b566f7e365b72c615922242c01d34}\label{menu_8h_a1e5014072075d7928c22d69da04f6b8ba9d6b566f7e365b72c615922242c01d34} 
+MENU\+\_\+\+ENTER\+\_\+\+DC&Submenú:\+ ingreso numérico de nivel DC. \\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\label{doc-func-members}
+\Hypertarget{menu_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{menu_8h_a2f26c768de3368b0b64f446e10195d8e}\index{menu.h@{menu.h}!menu\_process\_key@{menu\_process\_key}}
+\index{menu\_process\_key@{menu\_process\_key}!menu.h@{menu.h}}
+\doxysubsubsection{\texorpdfstring{menu\_process\_key()}{menu\_process\_key()}}
+{\footnotesize\ttfamily \label{menu_8h_a2f26c768de3368b0b64f446e10195d8e} 
+void menu\+\_\+process\+\_\+key (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structmenu__t}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{menu}{, }\item[{char}]{key}{}\end{DoxyParamCaption})}
+
+
+
+Procesa una pulsación de tecla y actualiza el estado de la FSM. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in,out}}  & {\em menu} & Puntero a la estructura del menú. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em key} & Carácter recibido del teclado. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{menu_8h_a1eaddec48a63c9dca6ac8529c6b0bd5a}\index{menu.h@{menu.h}!menu\_update\_display@{menu\_update\_display}}
+\index{menu\_update\_display@{menu\_update\_display}!menu.h@{menu.h}}
+\doxysubsubsection{\texorpdfstring{menu\_update\_display()}{menu\_update\_display()}}
+{\footnotesize\ttfamily \label{menu_8h_a1eaddec48a63c9dca6ac8529c6b0bd5a} 
+void menu\+\_\+update\+\_\+display (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structmenu__t}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{menu}{, }\item[{\doxymbox{\hyperlink{structlcd__t}{lcd\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{lcd}{}\end{DoxyParamCaption})}
+
+
+
+Escribe el contenido del estado actual en el LCD 16×2. 
+
+\begin{DoxyNote}{Note}
+Esta función es bloqueante (\texorpdfstring{$\sim$}{\string~}5-\/10 ms). En LAB3 esto es aceptable porque Core 1 mantiene la señal independientemente. 
+\end{DoxyNote}

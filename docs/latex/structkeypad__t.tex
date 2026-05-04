@@ -1,0 +1,95 @@
+\doxysection{keypad\+\_\+t Struct Reference}
+\hypertarget{structkeypad__t}{}\label{structkeypad__t}\index{keypad\_t@{keypad\_t}}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+uint8\+\_\+t \doxymbox{\hyperlink{structkeypad__t_ad69cc1d2049b21fbb692f8ddacc68a9c}{row\+\_\+pins}} \+[\doxymbox{\hyperlink{keypad_8h_ae7fbf0151dd0e00b94bbce2e2fc54b94}{KP\+\_\+\+ROWS}}]\+
+\item 
+uint8\+\_\+t \doxymbox{\hyperlink{structkeypad__t_a9f6c3edbc2951e1dc186d2472d2ab512}{col\+\_\+pins}} \+[\doxymbox{\hyperlink{keypad_8h_a7823d5d202419c987584f2e8f43c7d12}{KP\+\_\+\+COLS}}]\+
+\item 
+uint64\+\_\+t \doxymbox{\hyperlink{structkeypad__t_a7bb19ebae049a34e20cc97be7ab07865}{debounce\+\_\+us}}
+\item 
+uint64\+\_\+t \doxymbox{\hyperlink{structkeypad__t_a6b9fd55d2303e0c161b1e7be874ed1b4}{last\+\_\+event\+\_\+us}}
+\item 
+char \doxymbox{\hyperlink{structkeypad__t_a5b827799311e8e521f93475bd68726d3}{last\+\_\+key}}
+\item 
+bool \doxymbox{\hyperlink{structkeypad__t_a6dc6c7b2acb10e09681eb45366e2aef5}{key\+\_\+ready}}
+\item 
+\doxymbox{\hyperlink{keypad_8h_ac83e65df2e9d6c8ee80254d91e86868b}{kp\+\_\+scan\+\_\+phase\+\_\+t}} \doxymbox{\hyperlink{structkeypad__t_a6a971809d86c6bad37e124a18349d4bc}{scan\+\_\+phase}}
+\item 
+uint8\+\_\+t \doxymbox{\hyperlink{structkeypad__t_a8cafc908d0bd0a84dfe5c5515f2fe1aa}{current\+\_\+row}}
+\item 
+uint64\+\_\+t \doxymbox{\hyperlink{structkeypad__t_aa6ead169f98a9b4ae99e4b43143b367e}{row\+\_\+active\+\_\+ts}}
+\item 
+char \doxymbox{\hyperlink{structkeypad__t_a2a8aeb4a2defa7316efd142df51bbada}{scan\+\_\+detected}}
+\end{DoxyCompactItemize}
+
+
+\label{doc-variable-members}
+\Hypertarget{structkeypad__t_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structkeypad__t_a9f6c3edbc2951e1dc186d2472d2ab512}\index{keypad\_t@{keypad\_t}!col\_pins@{col\_pins}}
+\index{col\_pins@{col\_pins}!keypad\_t@{keypad\_t}}
+\doxysubsubsection{\texorpdfstring{col\_pins}{col\_pins}}
+{\footnotesize\ttfamily \label{structkeypad__t_a9f6c3edbc2951e1dc186d2472d2ab512} 
+uint8\+\_\+t keypad\+\_\+t::\+col\+\_\+pins\+[\doxymbox{\hyperlink{keypad_8h_a7823d5d202419c987584f2e8f43c7d12}{KP\+\_\+\+COLS}}]\+}
+
+GPIOs de columnas (entradas pull-\/up). \Hypertarget{structkeypad__t_a8cafc908d0bd0a84dfe5c5515f2fe1aa}\index{keypad\_t@{keypad\_t}!current\_row@{current\_row}}
+\index{current\_row@{current\_row}!keypad\_t@{keypad\_t}}
+\doxysubsubsection{\texorpdfstring{current\_row}{current\_row}}
+{\footnotesize\ttfamily \label{structkeypad__t_a8cafc908d0bd0a84dfe5c5515f2fe1aa} 
+uint8\+\_\+t keypad\+\_\+t::\+current\+\_\+row}
+
+Fila que se está procesando \+[0..KP\+\_\+\+ROWS-\/1]\+. \Hypertarget{structkeypad__t_a7bb19ebae049a34e20cc97be7ab07865}\index{keypad\_t@{keypad\_t}!debounce\_us@{debounce\_us}}
+\index{debounce\_us@{debounce\_us}!keypad\_t@{keypad\_t}}
+\doxysubsubsection{\texorpdfstring{debounce\_us}{debounce\_us}}
+{\footnotesize\ttfamily \label{structkeypad__t_a7bb19ebae049a34e20cc97be7ab07865} 
+uint64\+\_\+t keypad\+\_\+t::\+debounce\+\_\+us}
+
+Período mínimo entre eventos \+[µs]\+. \Hypertarget{structkeypad__t_a6dc6c7b2acb10e09681eb45366e2aef5}\index{keypad\_t@{keypad\_t}!key\_ready@{key\_ready}}
+\index{key\_ready@{key\_ready}!keypad\_t@{keypad\_t}}
+\doxysubsubsection{\texorpdfstring{key\_ready}{key\_ready}}
+{\footnotesize\ttfamily \label{structkeypad__t_a6dc6c7b2acb10e09681eb45366e2aef5} 
+bool keypad\+\_\+t::\+key\+\_\+ready}
+
+TRUE si hay una tecla sin consumir. \Hypertarget{structkeypad__t_a6b9fd55d2303e0c161b1e7be874ed1b4}\index{keypad\_t@{keypad\_t}!last\_event\_us@{last\_event\_us}}
+\index{last\_event\_us@{last\_event\_us}!keypad\_t@{keypad\_t}}
+\doxysubsubsection{\texorpdfstring{last\_event\_us}{last\_event\_us}}
+{\footnotesize\ttfamily \label{structkeypad__t_a6b9fd55d2303e0c161b1e7be874ed1b4} 
+uint64\+\_\+t keypad\+\_\+t::\+last\+\_\+event\+\_\+us}
+
+Timestamp del último evento registrado. \Hypertarget{structkeypad__t_a5b827799311e8e521f93475bd68726d3}\index{keypad\_t@{keypad\_t}!last\_key@{last\_key}}
+\index{last\_key@{last\_key}!keypad\_t@{keypad\_t}}
+\doxysubsubsection{\texorpdfstring{last\_key}{last\_key}}
+{\footnotesize\ttfamily \label{structkeypad__t_a5b827799311e8e521f93475bd68726d3} 
+char keypad\+\_\+t::\+last\+\_\+key}
+
+Última tecla detectada (o KP\+\_\+\+NO\+\_\+\+KEY). \Hypertarget{structkeypad__t_aa6ead169f98a9b4ae99e4b43143b367e}\index{keypad\_t@{keypad\_t}!row\_active\_ts@{row\_active\_ts}}
+\index{row\_active\_ts@{row\_active\_ts}!keypad\_t@{keypad\_t}}
+\doxysubsubsection{\texorpdfstring{row\_active\_ts}{row\_active\_ts}}
+{\footnotesize\ttfamily \label{structkeypad__t_aa6ead169f98a9b4ae99e4b43143b367e} 
+uint64\+\_\+t keypad\+\_\+t::\+row\+\_\+active\+\_\+ts}
+
+Timestamp cuando se activó la fila actual. \Hypertarget{structkeypad__t_ad69cc1d2049b21fbb692f8ddacc68a9c}\index{keypad\_t@{keypad\_t}!row\_pins@{row\_pins}}
+\index{row\_pins@{row\_pins}!keypad\_t@{keypad\_t}}
+\doxysubsubsection{\texorpdfstring{row\_pins}{row\_pins}}
+{\footnotesize\ttfamily \label{structkeypad__t_ad69cc1d2049b21fbb692f8ddacc68a9c} 
+uint8\+\_\+t keypad\+\_\+t::\+row\+\_\+pins\+[\doxymbox{\hyperlink{keypad_8h_ae7fbf0151dd0e00b94bbce2e2fc54b94}{KP\+\_\+\+ROWS}}]\+}
+
+GPIOs de filas (salidas). \Hypertarget{structkeypad__t_a2a8aeb4a2defa7316efd142df51bbada}\index{keypad\_t@{keypad\_t}!scan\_detected@{scan\_detected}}
+\index{scan\_detected@{scan\_detected}!keypad\_t@{keypad\_t}}
+\doxysubsubsection{\texorpdfstring{scan\_detected}{scan\_detected}}
+{\footnotesize\ttfamily \label{structkeypad__t_a2a8aeb4a2defa7316efd142df51bbada} 
+char keypad\+\_\+t::\+scan\+\_\+detected}
+
+Primera tecla encontrada en el ciclo actual. \Hypertarget{structkeypad__t_a6a971809d86c6bad37e124a18349d4bc}\index{keypad\_t@{keypad\_t}!scan\_phase@{scan\_phase}}
+\index{scan\_phase@{scan\_phase}!keypad\_t@{keypad\_t}}
+\doxysubsubsection{\texorpdfstring{scan\_phase}{scan\_phase}}
+{\footnotesize\ttfamily \label{structkeypad__t_a6a971809d86c6bad37e124a18349d4bc} 
+\doxymbox{\hyperlink{keypad_8h_ac83e65df2e9d6c8ee80254d91e86868b}{kp\+\_\+scan\+\_\+phase\+\_\+t}} keypad\+\_\+t::\+scan\+\_\+phase}
+
+Fase actual del escaneo (ACTIVATE/\+\+WAIT/\+\+READ). 
+
+The documentation for this struct was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{keypad_8h}{keypad.\+h}}\end{DoxyCompactItemize}

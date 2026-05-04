@@ -1,0 +1,72 @@
+\doxysection{menu.\+c File Reference}
+\hypertarget{menu_8c}{}\label{menu_8c}\index{menu.c@{menu.c}}
+
+
+Implementación de la máquina de estados del menú de usuario.  
+
+
+{\ttfamily \+\#include "{}menu.\+h"{}}\newline
+{\ttfamily \+\#include $<$stdio.\+h$>$}\newline
+{\ttfamily \+\#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \+\#include $<$string.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{menu_8c_ae7ae561d726905ed942c892782c8aa77}\label{menu_8c_ae7ae561d726905ed942c892782c8aa77} 
+void {\bfseries menu\+\_\+init} (\doxymbox{\hyperlink{structmenu__t}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}menu)
+\begin{DoxyCompactList}\small\item\em Inicializa la FSM del menú con los parámetros por defecto. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{menu_8c_a2f26c768de3368b0b64f446e10195d8e}{menu\+\_\+process\+\_\+key}} (\doxymbox{\hyperlink{structmenu__t}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}menu, char key)
+\begin{DoxyCompactList}\small\item\em Procesa una pulsación de tecla y actualiza el estado de la FSM. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{menu_8c_a1eaddec48a63c9dca6ac8529c6b0bd5a}{menu\+\_\+update\+\_\+display}} (\doxymbox{\hyperlink{structmenu__t}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}menu, \doxymbox{\hyperlink{structlcd__t}{lcd\+\_\+t}} \texorpdfstring{$\ast$}{*}lcd)
+\begin{DoxyCompactList}\small\item\em Escribe el contenido del estado actual en el LCD 16×2. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementación de la máquina de estados del menú de usuario. 
+
+LAB3:\+ Este módulo no requiere cambios de lógica interna. Los cambios son solo estructurales:\+ \doxylink{menu_8c_a2f26c768de3368b0b64f446e10195d8e}{menu\+\_\+process\+\_\+key()} sigue seteando params\+\_\+changed, pero ahora ese flag es leído en \doxylink{main__multicore_8c}{main\+\_\+multicore.\+c} para disparar \doxylink{signal__generator_8c_a88e57267582fba5b453f3c0a549e13b6}{signal\+\_\+precalculate()} en lugar de simplemente recalcular el período.
+
+\begin{DoxyAuthor}{Author}
+Firmware Engineering Lab 
+\end{DoxyAuthor}
+\begin{DoxyVersion}{Version}
+1.\+0.\+0 
+\end{DoxyVersion}
+\begin{DoxyDate}{Date}
+2025 
+\end{DoxyDate}
+
+
+\label{doc-func-members}
+\Hypertarget{menu_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{menu_8c_a2f26c768de3368b0b64f446e10195d8e}\index{menu.c@{menu.c}!menu\_process\_key@{menu\_process\_key}}
+\index{menu\_process\_key@{menu\_process\_key}!menu.c@{menu.c}}
+\doxysubsubsection{\texorpdfstring{menu\_process\_key()}{menu\_process\_key()}}
+{\footnotesize\ttfamily \label{menu_8c_a2f26c768de3368b0b64f446e10195d8e} 
+void menu\+\_\+process\+\_\+key (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structmenu__t}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{menu}{, }\item[{char}]{key}{}\end{DoxyParamCaption})}
+
+
+
+Procesa una pulsación de tecla y actualiza el estado de la FSM. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+\doxymbox{\texttt{in,out}}  & {\em menu} & Puntero a la estructura del menú. \\
+\hline
+\doxymbox{\texttt{in}}  & {\em key} & Carácter recibido del teclado. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{menu_8c_a1eaddec48a63c9dca6ac8529c6b0bd5a}\index{menu.c@{menu.c}!menu\_update\_display@{menu\_update\_display}}
+\index{menu\_update\_display@{menu\_update\_display}!menu.c@{menu.c}}
+\doxysubsubsection{\texorpdfstring{menu\_update\_display()}{menu\_update\_display()}}
+{\footnotesize\ttfamily \label{menu_8c_a1eaddec48a63c9dca6ac8529c6b0bd5a} 
+void menu\+\_\+update\+\_\+display (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structmenu__t}{menu\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{menu}{, }\item[{\doxymbox{\hyperlink{structlcd__t}{lcd\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{lcd}{}\end{DoxyParamCaption})}
+
+
+
+Escribe el contenido del estado actual en el LCD 16×2. 
+
+\begin{DoxyNote}{Note}
+Esta función es bloqueante (\texorpdfstring{$\sim$}{\string~}5-\/10 ms). En LAB3 esto es aceptable porque Core 1 mantiene la señal independientemente. 
+\end{DoxyNote}

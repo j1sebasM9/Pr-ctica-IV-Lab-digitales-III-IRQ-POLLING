@@ -1,0 +1,73 @@
+\doxysection{menu.\+h}
+\hypertarget{menu_8h_source}{}\label{menu_8h_source}\doxymbox{\hyperlink{menu_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#ifndef\ MENU\_H}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ MENU\_H}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{signal__generator_8h}{signal\_generator.h}}"{}}\ \ \ \textcolor{comment}{/*\ wave\_type\_t\ */}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ "{}\doxymbox{\hyperlink{_l_c_d__16x2___h_8h}{LCD\_16x2\_H.h}}"{}}\ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ lcd\_t\ \ \ \ \ \ \ */}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{comment}{/*\ ═══════════════════════════════════════════════════════════════════════════}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ \ Límites\ de\ parámetros\ del\ generador}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ *\ ══════════════════════════════════════════════════════════════════════════*/}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#define\ MENU\_FREQ\_MIN\ \ \ \ \ \ \ 1U\ \ \ \ \ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#define\ MENU\_FREQ\_MAX\ \ \ \ \ \ \ 100000U\ \ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#define\ MENU\_AMP\_MAX\ \ \ \ \ \ \ \ 100U\ \ \ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#define\ MENU\_DC\_MAX\ \ \ \ \ \ \ \ \ 255U\ \ \ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#define\ MENU\_INPUT\_BUF\_LEN\ \ 8U\ \ \ \ \ }\textcolor{preprocessor}{}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{comment}{/*\ ═══════════════════════════════════════════════════════════════════════════}}
+\DoxyCodeLine{00033\ \textcolor{comment}{\ *\ \ Estados\ de\ la\ FSM\ del\ menú}}
+\DoxyCodeLine{00034\ \textcolor{comment}{\ *\ ══════════════════════════════════════════════════════════════════════════*/}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00037\ \ \ \ \ \doxymbox{\hyperlink{menu_8h_a1e5014072075d7928c22d69da04f6b8ba1ffe14584858fba0fb59c4098ed9d30e}{MENU\_MAIN}}\ \ \ \ \ \ \ \ =\ 0,\ \ \ }
+\DoxyCodeLine{00038\ \ \ \ \ \doxymbox{\hyperlink{menu_8h_a1e5014072075d7928c22d69da04f6b8bab6e37c06d7f2d232b15d37524a9382d2}{MENU\_SEL\_WAVE}},\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00039\ \ \ \ \ \doxymbox{\hyperlink{menu_8h_a1e5014072075d7928c22d69da04f6b8ba5e7f8045e6c855eb22519a5c5dd91a61}{MENU\_ENTER\_FREQ}},\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00040\ \ \ \ \ \doxymbox{\hyperlink{menu_8h_a1e5014072075d7928c22d69da04f6b8ba365c105d6277daec56817fde72d52fa5}{MENU\_ENTER\_AMP}},\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00041\ \ \ \ \ \doxymbox{\hyperlink{menu_8h_a1e5014072075d7928c22d69da04f6b8ba9d6b566f7e365b72c615922242c01d34}{MENU\_ENTER\_DC}}\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00042\ \}\ \doxymbox{\hyperlink{menu_8h_a1e5014072075d7928c22d69da04f6b8b}{menu\_state\_t}};}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \textcolor{comment}{/*\ ═══════════════════════════════════════════════════════════════════════════}}
+\DoxyCodeLine{00045\ \textcolor{comment}{\ *\ \ Parámetros\ del\ generador\ de\ señales}}
+\DoxyCodeLine{00046\ \textcolor{comment}{\ *\ ══════════════════════════════════════════════════════════════════════════*/}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00049\ \ \ \ \ \doxymbox{\hyperlink{signal__generator_8h_ace4881961545fb59dbc8d12eb40ae3db}{wave\_type\_t}}\ \doxymbox{\hyperlink{structsignal__params__t_af651cc4ea77cb28b242dcf29344f8cc8}{wave}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00050\ \ \ \ \ uint32\_t\ \ \ \ \doxymbox{\hyperlink{structsignal__params__t_a5c5e6520f47af7f2905f8ca427067273}{freq\_hz}};\ \ \ \ }
+\DoxyCodeLine{00051\ \ \ \ \ uint8\_t\ \ \ \ \ \doxymbox{\hyperlink{structsignal__params__t_a2b83f351ed01a62f36b180f5d161884d}{amplitude}};\ \ }
+\DoxyCodeLine{00052\ \ \ \ \ uint8\_t\ \ \ \ \ \doxymbox{\hyperlink{structsignal__params__t_a1cb5df97bdbe6c2860d26529ab33f75e}{dc\_level}};\ \ \ }
+\DoxyCodeLine{00053\ \}\ \doxymbox{\hyperlink{structsignal__params__t}{signal\_params\_t}};}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \textcolor{comment}{/*\ ═══════════════════════════════════════════════════════════════════════════}}
+\DoxyCodeLine{00056\ \textcolor{comment}{\ *\ \ Estructura\ de\ la\ FSM\ del\ menú}}
+\DoxyCodeLine{00057\ \textcolor{comment}{\ *\ ══════════════════════════════════════════════════════════════════════════*/}}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00060\ \ \ \ \ \doxymbox{\hyperlink{menu_8h_a1e5014072075d7928c22d69da04f6b8b}{menu\_state\_t}}\ \ \ \ \doxymbox{\hyperlink{structmenu__t_a6949033d948237f3a00a80a083385237}{state}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00061\ \ \ \ \ \doxymbox{\hyperlink{structsignal__params__t}{signal\_params\_t}}\ \doxymbox{\hyperlink{structmenu__t_a80a5047a6773555d630cef5f7ff479fc}{params}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structmenu__t_ab525d2f94f1e3840e97492af9b4027f4}{params\_changed}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{/*\ \ \ un\ cambio\ →\ disparar\ pre-\/cálculo.*/}}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structmenu__t_a2e5cb011af2b7762bb607510d5678058}{needs\_display\_update}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordtype}{char}\ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structmenu__t_a7ff4fb3330448b4fb72ae9ebdb789255}{input\_buf}}[\doxymbox{\hyperlink{menu_8h_a52247b3b74ed6a31b967733df4b3e841}{MENU\_INPUT\_BUF\_LEN}}];\ }
+\DoxyCodeLine{00066\ \ \ \ \ uint8\_t\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{structmenu__t_aa0d183815352085520164185f6367fc1}{input\_len}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00067\ \}\ \doxymbox{\hyperlink{structmenu__t}{menu\_t}};}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \textcolor{comment}{/*\ ═══════════════════════════════════════════════════════════════════════════}}
+\DoxyCodeLine{00070\ \textcolor{comment}{\ *\ \ API\ pública}}
+\DoxyCodeLine{00071\ \textcolor{comment}{\ *\ ══════════════════════════════════════════════════════════════════════════*/}}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00076\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{menu_8h_ae7ae561d726905ed942c892782c8aa77}{menu\_init}}(\doxymbox{\hyperlink{structmenu__t}{menu\_t}}\ *menu);}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00083\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{menu_8h_a2f26c768de3368b0b64f446e10195d8e}{menu\_process\_key}}(\doxymbox{\hyperlink{structmenu__t}{menu\_t}}\ *menu,\ \textcolor{keywordtype}{char}\ key);}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00090\ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{menu_8h_a1eaddec48a63c9dca6ac8529c6b0bd5a}{menu\_update\_display}}(\doxymbox{\hyperlink{structmenu__t}{menu\_t}}\ *menu,\ \doxymbox{\hyperlink{structlcd__t}{lcd\_t}}\ *lcd);}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ MENU\_H\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

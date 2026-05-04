@@ -1,0 +1,76 @@
+\doxysection{keypad.\+c File Reference}
+\hypertarget{keypad_8c}{}\label{keypad_8c}\index{keypad.c@{keypad.c}}
+
+
+Driver de teclado matricial 4×4 – FSM asíncrona sin bloqueos.  
+
+
+{\ttfamily \+\#include "{}keypad.\+h"{}}\newline
+{\ttfamily \+\#include "{}hardware/\+timer.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{keypad_8c_afa716f3838e0daea27ef53b7a6d5c1c9}\label{keypad_8c_afa716f3838e0daea27ef53b7a6d5c1c9} 
+void {\bfseries kp\+\_\+init} (\doxymbox{\hyperlink{structkeypad__t}{keypad\+\_\+t}} \texorpdfstring{$\ast$}{*}kpad, const uint8\+\_\+t row\+\_\+pins\+[\doxymbox{\hyperlink{keypad_8h_ae7fbf0151dd0e00b94bbce2e2fc54b94}{KP\+\_\+\+ROWS}}]\+, const uint8\+\_\+t col\+\_\+pins\+[\doxymbox{\hyperlink{keypad_8h_a7823d5d202419c987584f2e8f43c7d12}{KP\+\_\+\+COLS}}]\+, uint64\+\_\+t debounce\+\_\+us)
+\begin{DoxyCompactList}\small\item\em Inicializa el hardware del teclado y el estado de la FSM. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{keypad_8c_af67496ec5e33b0dc604e592b57fb7637}{kp\+\_\+scan}} (\doxymbox{\hyperlink{structkeypad__t}{keypad\+\_\+t}} \texorpdfstring{$\ast$}{*}kpad)
+\begin{DoxyCompactList}\small\item\em Ejecuta UNA transición de la FSM de escaneo (no bloqueante). \end{DoxyCompactList}\item 
+\Hypertarget{keypad_8c_a1d07a7ad76d399cf2b8dc05fdb5be124}\label{keypad_8c_a1d07a7ad76d399cf2b8dc05fdb5be124} 
+bool {\bfseries kp\+\_\+has\+\_\+key} (const \doxymbox{\hyperlink{structkeypad__t}{keypad\+\_\+t}} \texorpdfstring{$\ast$}{*}kpad)
+\begin{DoxyCompactList}\small\item\em Retorna TRUE si hay una tecla lista para ser leída. \end{DoxyCompactList}\item 
+\Hypertarget{keypad_8c_abb5cb991aee85528aec5a5f941a6ca6e}\label{keypad_8c_abb5cb991aee85528aec5a5f941a6ca6e} 
+char {\bfseries kp\+\_\+get\+\_\+key} (\doxymbox{\hyperlink{structkeypad__t}{keypad\+\_\+t}} \texorpdfstring{$\ast$}{*}kpad)
+\begin{DoxyCompactList}\small\item\em Retorna y consume la tecla disponible. Retorna KP\+\_\+\+NO\+\_\+\+KEY si no hay ninguna. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Driver de teclado matricial 4×4 – FSM asíncrona sin bloqueos. 
+
+LAB3:\+ Refactorización completa del escaneo para eliminar todo sleep\+\_\+us(). \begin{DoxyVerb}     ANTES (versión polling):
+       kp_scan() → for(4 filas) { pull_LOW; sleep_us(2); leer_cols; pull_HIGH }
+       Tiempo bloqueado: 4 × 2 µs = 8 µs mínimo por llamada. Si se añadía
+       retardo de lectura GPIO, podía llegar a 50+ µs.
+
+     AHORA (versión LAB3):
+       kp_scan() → ejecuta UNA transición de la FSM de 3 estados.
+       Tiempo de ejecución por llamada: < 500 ns (solo lectura de timer + GPIO).
+       Un ciclo completo de 4 filas toma N llamadas distribuidas en el tiempo;
+       el Core 0 nunca se detiene esperando estabilización eléctrica.
+
+     Diagrama de la FSM por fila:
+     ┌─────────────────────────────────────────────────────────────┐
+     │                                                             │
+     │  [ACTIVATE] ──► [WAIT] ──► [READ] ──► [ACTIVATE(next_row)] │
+     │   pull LOW       ≥2µs?      leer       pull HIGH           │
+     │   timestamp      no→return  cols       avanzar fila        │
+     │                            process     ───────────────────►│
+     │                            (al cerrar el ciclo de 4 filas) │
+     └─────────────────────────────────────────────────────────────┘
+\end{DoxyVerb}
+
+
+\begin{DoxyAuthor}{Author}
+Firmware Engineering Lab 
+\end{DoxyAuthor}
+\begin{DoxyVersion}{Version}
+2.\+0.\+0 -\/ LAB3 Multicore 
+\end{DoxyVersion}
+\begin{DoxyDate}{Date}
+2025 
+\end{DoxyDate}
+
+
+\label{doc-func-members}
+\Hypertarget{keypad_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{keypad_8c_af67496ec5e33b0dc604e592b57fb7637}\index{keypad.c@{keypad.c}!kp\_scan@{kp\_scan}}
+\index{kp\_scan@{kp\_scan}!keypad.c@{keypad.c}}
+\doxysubsubsection{\texorpdfstring{kp\_scan()}{kp\_scan()}}
+{\footnotesize\ttfamily \label{keypad_8c_af67496ec5e33b0dc604e592b57fb7637} 
+void kp\+\_\+scan (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{structkeypad__t}{keypad\+\_\+t}} \texorpdfstring{$\ast$}{*}}]{kpad}{}\end{DoxyParamCaption})}
+
+
+
+Ejecuta UNA transición de la FSM de escaneo (no bloqueante). 
+
+Debe invocarse repetidamente desde el super-\/loop del Core 0. Un ciclo completo (4 filas × 3 fases) requiere múltiples llamadas; la duración de cada llamada es de nanosegundos a pocos microsegundos. No contiene ningún sleep\+\_\+us() ni busy-\/wait. 
